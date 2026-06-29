@@ -1,6 +1,12 @@
 using AwesomeSorter.Core;
 using System.Globalization;
 
+if (args.Length == 1 && args[0] is "--help" or "-h")
+{
+    PrintUsage();
+    return 0;
+}
+
 if (args.Length < 2)
 {
     PrintUsage();
@@ -100,7 +106,7 @@ static long ParseSize(string value)
 
 static void PrintUsage()
 {
-    Console.Error.WriteLine("Usage: AwesomeSorter.Sorter <input-file> <output-file> [--temp-dir DIR] [--chunk-bytes N|kb|mb|gb] [--sort-workers N] [--max-files-per-merge N] [--overwrite] [--quiet]");
+    Console.Error.WriteLine("Usage: AwesomeSorter.Sorter <input-file> <output-file> [--temp-dir DIR] [--chunk-bytes N|kb|mb|gb] [--sort-workers N] [--max-files-per-merge N] [--overwrite] [--quiet] [--help|-h]");
 }
 
 internal sealed class ConsoleSortReporter : IExternalSortReporter

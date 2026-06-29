@@ -1,5 +1,11 @@
 using AwesomeSorter.Core;
 
+if (args.Length == 1 && args[0] is "--help" or "-h")
+{
+    PrintUsage();
+    return 0;
+}
+
 if (args.Length < 2)
 {
     PrintUsage();
@@ -81,7 +87,7 @@ static long ParseSize(string value)
 
 static void PrintUsage()
 {
-    Console.Error.WriteLine("Usage: AwesomeSorter.Generator <output-file> <target-size-bytes|kb|mb|gb> [--unique-strings N] [--seed N]");
+    Console.Error.WriteLine("Usage: AwesomeSorter.Generator <output-file> <target-size-bytes|kb|mb|gb> [--unique-strings N] [--seed N] [--help|-h]");
 }
 
 internal static class ConsoleCancel

@@ -469,10 +469,13 @@ public sealed class ExternalSorter
                 return new ByteSortRecord(lineStart, lineLength, lineStart, lineLength, null);
             }
 
-            checked
+            ulong digit = (ulong)(value - (byte)'0');
+            if (number > (ulong.MaxValue - digit) / 10)
             {
-                number = number * 10 + (ulong)(value - (byte)'0');
+                return new ByteSortRecord(lineStart, lineLength, lineStart, lineLength, null);
             }
+
+            number = number * 10 + digit;
         }
 
         int keyStart = dotIndex + 2;

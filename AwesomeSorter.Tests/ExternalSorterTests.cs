@@ -250,6 +250,30 @@ public sealed class ExternalSorterTests
         }
     }
 
+    [Fact]
+    public async Task SortAsync_treats_overflowing_numeric_prefix_as_plain_text()
+    {
+        string root = Path.Combine(Path.GetTempPath(), $"awesome-sorter-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(root);
+        string input = Path.Combine(root, "input.txt");
+        string output = Path.Combine(root, "output.txt");
+        await File.WriteAllLinesAsync(input, ["18446744073709551616. Apple", "1. Zebra"]);
+
+        try
+        {
+            await new ExternalSorter().SortAsync(
+                input,
+                output,
+                new ExternalSorterOptions(Path.Combine(root, "chunks"), MaxChunkBytes: 16));
+
+            File.ReadAllLines(output).Should().Equal("18446744073709551616. Apple", "1. Zebra");
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
     private sealed class RecordingReporter : IExternalSortReporter
     {
         public ExternalSortResult? Result { get; private set; }
